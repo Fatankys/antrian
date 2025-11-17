@@ -1,0 +1,66 @@
+PANDUAN INSTALASI SISTEM ANTRIAN RUMAH SAKIT
+=============================================
+
+STEP 1: Persiapan Database
+--------------------------
+1. Buka phpMyAdmin atau MySQL Command Line
+2. Buat database baru dengan nama: db_antrian_rs
+3. Import file database.sql ke database tersebut
+4. Pastikan tabel users sudah terisi dengan akun default
+
+STEP 2: Konfigurasi Database Connection
+---------------------------------------
+1. Edit file config.php
+2. Sesuaikan dengan konfigurasi database Anda:
+   - $host = 'localhost' (atau IP database server)
+   - $user = 'root' (atau username database Anda)
+   - $password = '' (password database Anda)
+   - $database = 'db_antrian_rs'
+
+STEP 3: Setup Auto-Reset Scheduler
+---------------------------------
+Pilih salah satu opsi:
+
+OPSI A: Linux/Unix dengan CRON
+   1. Edit crontab: crontab -e
+   2. Tambahkan: 0 0 * * * /usr/bin/php /path/to/project/api/auto_reset_daily.php
+   3. Simpan dan verifikasi: crontab -l
+
+OPSI B: Windows dengan Task Scheduler
+   1. Buka Task Scheduler
+   2. Create Basic Task
+   3. Set trigger: Daily, jam 00:00 (atau sesuai keinginan)
+   4. Set action: Run Program
+      - Program: C:\xampp\php\php.exe
+      - Arguments: "C:\xampp\htdocs\project\api\auto_reset_daily.php"
+   5. Finish
+
+OPSI C: Manual (tanpa automasi)
+   - Run script manual sesaat sebelum jam kerja baru dimulai
+   - Atau setup via cron di server hosting
+
+STEP 4: Testing
+--------------
+1. Buka browser dan akses: http://localhost/project/login.php
+2. Login dengan akun demo:
+   - Username: admin
+   - Password: admin123
+3. Verifikasi semua halaman berfungsi dengan baik
+4. Test data entry di Petugas Loket
+5. Cek laporan di Admin
+
+STEP 5: Troubleshooting
+---------------------
+Jika ada error:
+1. Check config.php database connection
+2. Check folder permissions (especially logs/)
+3. Verify PHP version compatibility
+4. Check browser console untuk JavaScript error
+5. Review logs/reset_log.txt untuk auto-reset issues
+
+LOGIN CREDENTIALS
+=================
+Admin:         admin / admin123
+Petugas Loket: loket1 / loket123
+Dokter:        dokter1 / dokter123
+Petugas Resep: resep1 / resep123

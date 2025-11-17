@@ -1,0 +1,154 @@
+RINGKASAN PERUBAHAN - SISTEM ANTRIAN RUMAH SAKIT v2.0
+=====================================================
+
+FITUR BARU YANG DITAMBAHKAN:
+============================
+
+1. AUTO-RESET DATA PASIEN 24 JAM
+   - File: api/auto_reset_daily.php
+   - Fitur: Otomatis menghapus data pasien setiap 24 jam
+   - Setup: Via CRON Job (Linux) atau Task Scheduler (Windows)
+   - Log: Disimpan di logs/reset_log.txt
+   - Benefit: Sistem selalu fresh dan rapi setiap hari
+
+2. DESAIN MODERN & RESPONSIVE
+   - Login Page: Theme biru medis profesional
+   - Dashboard: Card-based layout dengan menu yang intuitif
+   - Admin Report: Styling modern dengan status badges
+   - Responsive: Compatible dengan mobile, tablet, desktop
+
+3. DATE FILTER UNTUK HISTORY (ADMIN ONLY)
+   - Laporan Pasien: Filter by tanggal
+   - Laporan Pemeriksaan: Filter by tanggal
+   - Laporan Resep: Filter by tanggal
+   - Benefit: Admin dapat melihat history hari tertentu sebelum di-reset
+
+4. ENHANCED ADMIN REPORTS
+   - Statistics cards (Total, Menunggu, Diperiksa, Selesai)
+   - Better table styling
+   - Complete date & time information
+   - Empty state messaging
+
+FILE YANG DIUBAH:
+=================
+
+✓ login.php
+  - Updated styling dengan tema rumah sakit modern
+  - Improved error messaging
+  - Better demo accounts display
+
+✓ dashboard.php
+  - Redesign dengan gradient header
+  - Card-based menu layout
+  - Welcome section
+  - Better user info display
+
+✓ loket/pendaftaran.php
+  - Modern form styling
+  - Improved message display
+  - Better responsive design
+
+✓ admin/laporan_pasien.php
+  - Added date filter
+  - Added statistics cards
+  - Modern table styling
+  - Empty state messaging
+
+✓ admin/laporan_pemeriksaan.php
+  - Added date filter
+  - Improved table layout
+  - Better timestamp display
+
+✓ admin/laporan_resep.php
+  - Added date filter
+  - Enhanced status badges
+  - Complete datetime info
+
+FILE YANG DITAMBAHKAN:
+======================
+
+✓ api/auto_reset_daily.php
+  - Auto-reset scheduler script
+  - Transaction-based data deletion
+  - Logging functionality
+  - Error handling
+
+✓ reset_patient_data.sql
+  - Manual reset script
+  - Database structure maintenance
+  - Foreign key respecting
+
+✓ README_SETUP.md
+  - Complete setup guide
+  - CRON configuration
+  - Troubleshooting tips
+
+✓ INSTALLATION_GUIDE.txt
+  - Step-by-step installation
+  - Detailed configuration
+  - Testing procedures
+
+COLOR PALETTE (TEMA RUMAH SAKIT):
+================================
+- Primary: #0066cc (Medical Blue)
+- Dark: #004d99 (Dark Medical Blue)
+- Light: #f0f4f8 (Light Neutral)
+- Success: #00aa66 (Green)
+- Warning: #fff3cd (Yellow)
+- Error: #fee (Light Red)
+
+TECHNICAL IMPROVEMENTS:
+=======================
+- Gradients untuk modern look
+- Better error handling
+- Date filtering untuk admin
+- Statistics display
+- Responsive design
+- Improved UX/UI
+- Transaction-based deletions
+
+HISTORY VISIBILITY:
+===================
+SEBELUM (v1.0):
+- Semua user bisa akses riwayat selamanya
+- Data menumpuk tanpa batas
+
+SESUDAH (v2.0):
+- Riwayat hanya for admin dengan date filter
+- Data pasien auto-reset setiap 24 jam
+- Admin dapat review history sebelum reset
+- Sistem lebih efisien dan rapi
+
+SETUP REQUIREMENTS:
+===================
+- PHP 7.4+
+- MySQL 5.7+
+- Web Server (Apache/Nginx)
+- CRON Job atau Task Scheduler untuk auto-reset
+
+DEFAULT RESET TIME:
+===================
+Direkomendasikan: 00:00 (tengah malam)
+Alternatif: 23:59 (akhir hari kerja)
+Setup bisa di-customize sesuai kebutuhan
+
+NEXT STEPS:
+===========
+1. Run database.sql untuk create tables
+2. Setup auto-reset via CRON/Task Scheduler
+3. Test semua fungsi
+4. Customize warna/styling sesuai brand Anda
+5. Deploy ke production
+
+DUKUNGAN:
+=========
+- Cek logs/reset_log.txt untuk auto-reset issues
+- Verifikasi config.php untuk database connection
+- Review browser console untuk JavaScript errors
+- Check file permissions untuk logs folder
+
+Version: 2.0
+Updated: November 2025
+Database: MySQL 5.7+
+PHP: 7.4+
+Design: Modern Hospital Theme

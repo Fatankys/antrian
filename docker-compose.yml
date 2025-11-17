@@ -1,0 +1,131 @@
+version: '3.9'
+
+services:
+  # Nginx reverse proxy
+  nginx:
+    image: nginx:latest
+    container_name: antrian-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - php
+      - nextjs
+    networks:
+      - antrian-network
+    environment:
+      - TZ=Asia/Jakarta
+
+  # PHP-FPM backend
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    container_name: antrian-php
+    restart: always
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - ./php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+    depends_on:
+      - mysql
+    networks:
+      - antrian-network
+    environment:
+      - PHP_MEMORY_LIMIT=256M
+      - PHP_MAX_EXECUTION_TIME=60
+      - PHP_UPLOAD_MAX_FILESIZE=50M
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=${DB_USER:-root}
+      - MYSQL_PASSWORD=${DB_PASSWORD:-password}
+      - MYSQL_DATABASE=${DB_NAME:-db_antrian_rs}
+      - TZ=Asia/Jakarta
+
+  # Next.js frontend
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile.nextjs
+    container_name: antrian-nextjs
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - php
+    networks:
+      - antrian-network
+    environment:
+      - NEXT_PUBLIC_API_URL=http://php:9000
+      - NODE_ENV=production
+      - TZ=Asia/Jakarta
+
+  # MySQL database
+  mysql:
+    image: mysql:8.0
+    container_name: antrian-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+      - ./logs/mysql:/var/log/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root_password}
+      MYSQL_DATABASE: ${DB_NAME:-db_antrian_rs}
+      MYSQL_USER: ${DB_USER:-antrian_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-user_password}
+      TZ: Asia/Jakarta
+    networks:
+      - antrian-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Redis untuk caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: antrian-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - antrian-network
+    command: redis-server --appendonly yes
+
+  # PHPMyAdmin untuk management database
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: antrian-phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: ${DB_USER:-root}
+      PMA_PASSWORD: ${DB_PASSWORD:-password}
+      PMA_ARBITRARY: 1
+    depends_on:
+      - mysql
+    networks:
+      - antrian-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  antrian-network:
+    driver: bridge

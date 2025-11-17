@@ -1,0 +1,24 @@
+SETUP CRON JOB UNTUK AUTO-RESET DATA PASIEN
+===========================================
+
+Linux/Unix Server:
+1. Buka terminal dan ketik: crontab -e
+2. Tambahkan baris berikut untuk reset setiap hari jam 12 malam (00:00):
+   0 0 * * * /usr/bin/php /path/to/your/project/api/auto_reset_daily.php
+
+3. Atau untuk reset jam 12 siang:
+   0 12 * * * /usr/bin/php /path/to/your/project/api/auto_reset_daily.php
+
+Ganti /path/to/your/project dengan path folder project Anda.
+
+Cara verifikasi CRON:
+- Lihat log: tail -f /path/to/project/logs/reset_log.txt
+- Pastikan folder logs sudah ada atau auto-dibuat
+
+Windows Scheduled Task:
+1. Buka Task Scheduler
+2. Create Basic Task -> Pilih waktu (daily, 12:00 AM)
+3. Action: Start a program
+4. Program: C:\xampp\php\php.exe (sesuaikan lokasi PHP)
+5. Arguments: "C:\xampp\htdocs\your_project\api\auto_reset_daily.php"
+6. Run whether user is logged on or not
